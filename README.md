@@ -1,189 +1,317 @@
-# iQOO SignalBridge
+# SignalBridge AI
 
 ### Turning User Experiences into Engineering Intelligence
 
-**An independent, privacy-conscious smartphone experience intelligence platform.**
-
 **Team:** NEXUS FORGE
+
+**An independent, privacy-conscious smartphone experience intelligence platform.**
 
 ---
 
 ## Overview
 
-Smartphone users frequently experience problems such as gaming stuttering, unexpected battery behaviour, thermal concerns, camera delays and application instability.
+Smartphone users frequently experience problems such as gaming stuttering, unexpected battery behaviour, thermal concerns, camera delays, and application instability.
 
-However, individual user complaints do not always provide engineers with sufficient structured information to understand, reproduce and investigate these issues.
+However, individual user complaints do not always provide engineers with enough structured information to understand, reproduce, and investigate these issues.
 
-**iQOO SignalBridge** proposes a connected platform that transforms voluntary user-reported smartphone experiences and consented diagnostic information into structured engineering intelligence.
+**SignalBridge AI** aims to bridge this gap by transforming smartphone user experiences into structured, privacy-conscious diagnostic information that can support better engineering investigation.
 
-It connects users, diagnostic processing, experience analysis, engineering investigations and resolution verification through one continuous workflow.
+The project is designed around a mobile-first experience, with a planned cloud platform for advanced analysis and engineering workflows.
 
-> From User Experience to Verified Engineering Resolution.
+## The Problem
 
-## Problem Statement
+Smartphone experience problems are often difficult to investigate because:
 
-Smartphone issues can be difficult to investigate because:
+- User complaints can be vague or incomplete.
+- Similar symptoms may have different underlying causes.
+- Reproducing an issue can be challenging.
+- Diagnostic information may be scattered across different sources.
+- Users may be uncomfortable sharing personal or device information without clear consent.
 
-- User experiences are often described in unstructured language.
-- Similar problems may be reported independently.
-- Relationships between device models, software versions and application versions can be difficult to identify.
-- Engineers need reproducible evidence to investigate potential issues.
-- A proposed resolution does not automatically establish that the user's experience has improved.
+A better approach needs to connect user experiences with structured, useful engineering information while respecting privacy.
 
-SignalBridge aims to connect these disconnected stages.
+## Our Solution
 
-## Proposed Solution
+SignalBridge AI introduces a structured approach to smartphone experience intelligence.
 
-SignalBridge consists of two primary interfaces:
+Users can describe and classify their experiences through a mobile application. The platform organizes diagnostic sessions and maintains transparent records of the information collected.
 
-1. **Android application:** Allows users to voluntarily report smartphone experiences and manage diagnostic consent.
-2. **Engineer dashboard:** Helps engineers examine report patterns, investigate issues, prepare reproduction experiments and track resolution feedback.
+The long-term vision is to connect these structured experiences with intelligent, role-specific engineering analysis, helping transform individual reports into actionable engineering insights.
 
-A privacy-aware intelligence layer connects both interfaces.
+## Implemented Features
 
-## Core Innovation Modules
+The current mobile application includes:
 
-### 1. PULSE — Privacy-Aware Local Processing
+### 1. Home Dashboard
+- Smartphone experience dashboard.
+- Device status information.
+- Diagnostic introduction.
+- Quick access to diagnostic categories.
 
-Processes permitted diagnostic information locally.
+### 2. My Device
+- Device metadata using accessible device APIs.
+- Platform information.
+- Refreshable device information.
+- Transparent indication of local registration status.
+- Clear distinction between accessible capabilities and integrations that are not yet implemented.
 
-Responsibilities:
-- Measurement validation.
-- Data normalisation.
-- Privacy filtering.
-- Diagnostic package preparation.
-- Consent-aware data handling.
+### 3. PULSE Diagnostics
 
-### 2. ERI — Experience Reproduction Intelligence
+PULSE provides a structured diagnostic experience across six categories:
 
-Transforms reports into structured experience fingerprints.
+- Gaming
+- Battery
+- Thermal
+- Camera
+- Network
+- Other
 
-It aims to:
-- Compare potentially related reports.
-- Identify recurring patterns.
-- Group similar experiences.
-- Provide evidence for engineering investigation.
+Features include:
+- Diagnostic consent explanation.
+- Optional diagnostic preferences.
+- Category-specific diagnostic workflows.
+- Structured diagnostic results.
+- Local diagnostic session identifiers.
+- Saved diagnostic history.
+- Ability to reopen previous sessions.
+- Local history management.
 
-Similarity does not establish a common root cause.
+### 4. Profile and Privacy Centre
 
-### 3. OTA Impact Observatory
+- Local session identity.
+- Dark, Light, and System appearance modes.
+- Reduced-motion preference.
+- Diagnostic consent records.
+- Privacy information.
+- JSON diagnostic data sharing.
+- Confirmed diagnostic history deletion.
 
-Analyses changes in reported issue patterns across software versions.
+### 5. Backend Foundation
 
-It aims to identify unusual increases in reported experiences after software releases without automatically attributing causation.
+An isolated Express backend scaffold has been created.
 
-### 4. Application Compatibility Observatory
+Current backend capabilities include:
 
-Examines patterns involving combinations of:
-- Device models.
-- Android versions.
-- Software builds.
-- Application versions.
+- Express-based API foundation.
+- Environment configuration validation using Zod.
+- Health-check endpoint.
+- Structured error handling.
+- Consistent handling of unknown routes.
+- Automated backend tests.
 
-### 5. REX — Reproduction Experiment Generator
+The current health endpoint is:
 
-Helps engineers prepare structured reproduction experiments based on reported symptoms and available evidence.
+`GET /health`
 
-Engineers review and perform experiments before accepting findings.
+## Technical Architecture
 
-### 6. Verified Fix Tracker
+### Mobile Application
 
-Connects published resolution updates with user follow-up feedback.
+- React Native
+- Expo SDK 58
+- JavaScript
+- AsyncStorage
+- Expo Device
+- React Native Safe Area Context
+- Expo Notifications and supporting mobile dependencies
 
-It helps engineers understand whether a proposed resolution actually improved the reported experience.
+### Backend Foundation
 
-## Complete Working Flow
+- Node.js
+- Express
+- Zod
+- Node.js built-in test runner
 
-1. A user experiences a smartphone issue.
-2. The user opens SignalBridge and submits a report.
-3. The user reviews and grants applicable diagnostic consent.
-4. PULSE validates and processes permitted information.
-5. ERI generates a structured experience fingerprint.
-6. The backend analyses potentially related reports.
-7. OTA and Application Compatibility Observatories examine relevant patterns.
-8. Engineers review reports and create investigations.
-9. REX assists with reproduction experiment planning.
-10. Engineers evaluate the evidence and record findings.
-11. A resolution update is published.
-12. Users provide follow-up feedback through Verified Fix Tracker.
+### Current Data Storage
 
-## Supported Issue Categories
+The mobile application currently uses local AsyncStorage for preferences and diagnostic history.
 
-- Gaming performance
-- Battery behaviour
-- Thermal concerns
-- Camera performance
-- Network instability
-- Other software issues
+The backend currently provides a validated API foundation. A production database and cloud synchronization are not yet implemented.
 
-## Proposed Technology Stack
+## Planned Architecture
 
-| Component | Technology |
+The following capabilities represent the future development roadmap, not completed functionality.
+
+### Cloud Backend
+- Managed PostgreSQL database.
+- Database access through Prisma.
+- Authentication and account management.
+- Consent-controlled cloud synchronization.
+- Secure API communication.
+
+### Intelligent Engineering Analysis
+
+A planned multi-agent AI architecture will support specialized engineering analysis.
+
+Potential capabilities include:
+
+- Structured diagnostic interpretation.
+- Experience pattern analysis.
+- Application compatibility investigation.
+- Performance and stability investigation.
+- Engineering insight generation.
+
+### Mandatory Retrieval-Augmented Generation (RAG)
+
+Every future AI agent is intended to use a role-specific, approved knowledge base.
+
+The planned RAG architecture will include:
+
+- Role-specific retrieval permissions.
+- Grounded responses based on retrieved information.
+- Scope validation.
+- Refusal or redirection for unrelated queries.
+- No-context, no-guessing behaviour.
+- Auditable retrieval and scope decisions.
+
+### Browser-Based Experience
+
+A supplementary browser-accessible experience is planned for cloud-based workflows and engineering collaboration.
+
+The smartphone application will remain the primary user experience.
+
+## Privacy and Responsible Design
+
+Privacy is a core design consideration.
+
+The current application emphasizes:
+
+- Local diagnostic history.
+- Transparent consent information.
+- User-controlled diagnostic data sharing.
+- Explicit local session identity.
+- Clear communication about available device capabilities.
+- No fabricated diagnostic findings or unsupported root-cause claims.
+
+Future cloud functionality will require appropriate authentication, access controls, and explicit consent.
+
+## Repository Structure
+
+```text
+SignalBridge-AI/
+│
+├── apps/
+│   ├── mobile/       # React Native / Expo application
+│   ├── api/          # Node.js / Express backend
+│   └── dashboard/    # Reserved for future development
+│
+├── README.md
+├── LICENSE
+└── .gitignore
+```
+
+The dashboard directory is reserved for future development.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Expo-compatible development environment
+- Android device or emulator
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Mitil08/SignalBridge-AI.git
+cd SignalBridge-AI
+```
+
+### 2. Start the Mobile Application
+
+```bash
+cd apps/mobile
+npm install
+npx expo start
+```
+
+Follow the Expo instructions to open the application on a compatible device or emulator.
+
+### 3. Start the Backend
+
+Open another terminal:
+
+```bash
+cd apps/api
+npm install
+npm start
+```
+
+The backend health endpoint is available at:
+
+```text
+http://localhost:4000/health
+```
+
+### 4. Run Backend Tests
+
+```bash
+cd apps/api
+npm test
+```
+
+## Current Development Status
+
+| Component | Status |
 |---|---|
-| Android application | React Native + Expo |
-| Mobile local database | SQLite |
-| Engineer dashboard | React + Vite |
-| Backend | Node.js + Express |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Authentication | Supabase Auth |
-| Initial intelligence | JavaScript algorithms |
-| Future intelligence service | Python |
-| Testing | Jest, Supertest, Playwright |
-| Version control | Git + GitHub |
-
-## Privacy and Security Principles
-
-Privacy is a fundamental design requirement.
-
-- Explicit consent for optional diagnostic collection.
-- Data minimisation.
-- Local processing wherever practical.
-- Secure communication.
-- Role-based backend authorisation.
-- User-accessible consent controls.
-- Appropriate retention and deletion policies.
-- Restricted access to individual reports.
-- No unauthorised access to private application data or privileged device telemetry.
+| Mobile application foundation | Implemented |
+| Home dashboard | Implemented |
+| Device information | Implemented |
+| PULSE diagnostics | Implemented |
+| Local diagnostic history | Implemented |
+| Privacy Centre | Implemented |
+| Theme preferences | Implemented |
+| Backend scaffold | Implemented |
+| Backend health endpoint | Implemented |
+| Backend automated tests | Implemented |
+| PostgreSQL integration | Planned |
+| Authentication | Planned |
+| Cloud synchronization | Planned |
+| Browser experience | Planned |
+| AI engineering agents | Planned |
+| Mandatory RAG architecture | Planned |
 
 ## Development Roadmap
 
-- [ ] Project foundation and architecture
-- [ ] Android application foundation
-- [ ] Engineer dashboard foundation
-- [ ] Authentication and device registration
-- [ ] Experience reporting and consent management
-- [ ] PULSE processing layer
-- [ ] ERI experience fingerprinting
-- [ ] Issue clustering and analysis
-- [ ] OTA Impact Observatory
-- [ ] Application Compatibility Observatory
-- [ ] Engineer investigations
-- [ ] REX experiment workflow
-- [ ] Verified Fix Tracker
-- [ ] Security, privacy and testing
-- [ ] Deployment and documentation
+**Phase 1 — Mobile Experience**
 
-## Current Project Status
+Build the mobile foundation, device information, structured diagnostics, local history, and privacy controls.
 
-**Stage:** Concept and planning.
+**Phase 2 — Backend Foundation**
 
-This repository currently documents the proposed product, architecture and development direction. The application, backend, intelligence algorithms and dashboard have not yet been implemented.
+Establish the API structure, configuration validation, health monitoring, and automated tests.
 
-Features and capabilities described here are proposed functionality, not claims of completed implementation.
+**Phase 3 — Cloud Infrastructure**
 
-## Team
+Introduce managed database infrastructure, authentication, and secure synchronization.
 
-**NEXUS FORGE**
+**Phase 4 — Engineering Intelligence**
 
-Building a connected approach to smartphone experience intelligence.
+Develop role-specific AI agents, mandatory RAG, diagnostic analysis, and auditable workflows.
+
+**Phase 5 — Integrated Experience**
+
+Connect the mobile application, cloud services, and supplementary browser experience.
+
+## Open Source and Licensing
+
+This repository is released under the MIT License.
+
+Third-party libraries, frameworks, and dependencies remain subject to their respective licences and terms.
+
+See [LICENSE](LICENSE) for details.
 
 ## Disclaimer
 
-iQOO SignalBridge is an independent concept project. It is not an official iQOO product and does not claim endorsement, partnership or affiliation with iQOO or its parent company.
+SignalBridge AI is an independent development project created by Team NEXUS FORGE.
 
-All product names and trademarks belong to their respective owners.
+It is not an official product of, or endorsed by, iQOO, vivo, or any competition organiser.
 
-## License
+Any future device-specific capabilities will depend on officially accessible APIs, permissions, and supported integrations.
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+---
+
+**NEXUS FORGE**
+
+*Turning User Experiences into Engineering Intelligence.*
